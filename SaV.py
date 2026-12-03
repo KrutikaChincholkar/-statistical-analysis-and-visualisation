@@ -1,16 +1,13 @@
 import pandas as pd
 import seaborn as sns
 import matplotlib.pyplot as plt
+
 # Load the Titanic dataset
-# Note: Fetching from a public URL to prevent FileNotFoundError
-file_path = "https://raw.githubusercontent.com/datasciencedojo/datasets/master/titanic.csv"
+file_path = "titanic.csv"
 df = pd.read_csv(file_path)
 
 # Display the first few rows of the dataset
 print(df.head())
-
-from google.colab import drive
-drive.mount('/content/drive')
 
 df['Survived'] = df['Survived'].replace({0: 'Did not survive', 1: 'Survived'})
 
@@ -47,3 +44,40 @@ plt.ylabel("Age")
 plt.title("Boxplot of Age by Sex")
 # Show the plot
 plt.show()
+
+
+# Plot a countplot for Survived
+sns.countplot(x='Survived', data=df)
+
+# Add labels and title
+plt.xticks(ticks=[0, 1], labels=['Did not survive', 'Survived'])  # Custom labels for the x-axis
+plt.xlabel('Survival Status')
+plt.ylabel('Count')
+plt.title('Bar Chart of Survival Status')
+
+# Show the plot
+plt.show()
+
+# Create a clustered bar chart for Survived by Gender
+sns.countplot(x='Survived', hue='Sex', data=df, palette='Set2')
+
+# Add labels and title
+plt.xticks(ticks=[0, 1], labels=['Did not survive', 'Survived'])  # Custom labels for Survived
+plt.xlabel('Survival Status')
+plt.ylabel('Count')
+plt.title('Survival Status by Gender')
+
+# Show the plot
+plt.show()
+
+# Create a scatter plot
+sns.scatterplot(x='Age', y='Fare', data=df, alpha=0.7)
+
+# Add labels and title
+plt.xlabel('Age')
+plt.ylabel('Fare')
+plt.title('Scatter Plot of Age vs Fare')
+
+# Show the plot
+plt.show()
+
